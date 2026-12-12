@@ -77,10 +77,10 @@ def langkah_susah(papan):
             return i
 
 def langkah_cpu(papan, level):
-    """Dipanggil dari views.py. level: 'mudah' atau 'susah'.
+    """Dipanggil dari views.py. level: 'Mudah' atau 'Susah'.
     Return indeks kotak (0-8), atau None kalau papan penuh."""
     if papan_penuh(papan):
         return None
-    if level == "susah":
+    if level.lower() == "susah":
         return langkah_susah(papan)
     return langkah_mudah(papan)

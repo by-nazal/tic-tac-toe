@@ -1,5 +1,8 @@
 from django.shortcuts import render, redirect
-from .tictactoe_logika import cek_menang, langkah_cpu
+from .tictactoe_logika import cek_pemenang, langkah_cpu
+
+LEVEL_VALID = ('Mudah', 'Susah')
+
 
 def index(request):
     # Inisialisasi state awal di session
@@ -26,7 +29,9 @@ def index(request):
     if request.method == 'POST':
         # Ganti tingkat kesulitan (Mudah / Susah)
         if 'level' in request.POST:
-            level = request.POST.get('level')
+            level_baru = request.POST.get('level')
+            if level_baru in LEVEL_VALID:
+                level = level_baru
             request.session['level'] = level
             papan = [''] * 9
             selesai = False
@@ -35,10 +40,14 @@ def index(request):
 
         # Pemain (X) mengklik kotak papan
         elif 'kotak' in request.POST and not selesai:
-            idx = int(request.POST.get('kotak'))
-            if papan[idx] == '':
+            try:
+                idx = int(request.POST.get('kotak', -1))
+            except ValueError:
+                idx = -1
+
+            if 0 <= idx <= 8 and papan[idx] == '':
                 papan[idx] = 'X'
-                pemenang, kombinasi = cek_menang(papan)
+                pemenang, kombinasi = cek_pemenang(papan)
 
                 if pemenang == 'X':
                     status = 'Selamat! Kamu Menang!'
@@ -54,7 +63,7 @@ def index(request):
                     posisi_cpu = langkah_cpu(papan, level)
                     if posisi_cpu is not None:
                         papan[posisi_cpu] = 'O'
-                    pemenang, kombinasi = cek_menang(papan)
+                    pemenang, kombinasi = cek_pemenang(papan)
 
                     if pemenang == 'O':
                         status = 'CPU Menang! Coba Lagi.'
@@ -86,6 +95,7 @@ def index(request):
     }
     return render(request, 'game/index.html', context)
 
+
 def lanjut(request):
     request.session['papan'] = [''] * 9
     request.session['status'] = 'Giliran Kamu (X)'
@@ -93,6 +103,7 @@ def lanjut(request):
     request.session['garis_menang'] = []
     request.session.modified = True
     return redirect('index')
+
 
 def reset_skor(request):
     request.session['papan'] = [''] * 9
