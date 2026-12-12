@@ -3,73 +3,264 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tic-Tac-Toe AI</title>
+    <title>Tic-Tac-Toe AI | Sunny Playful</title>
     <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Comic Sans MS', Tahoma, sans-serif;
+        }
+
         body {
-            font-family: 'Segoe UI', sans-serif;
-            background: #0f172a;
-            color: #f8fafc;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 45%, #fef9c3 100%);
+            color: #1e293b;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            margin: 0;
-        }
-        .container {
-            width: 100%;
-            max-width: 380px;
-            text-align: center;
             padding: 20px;
         }
-        .scoreboard, .board {
+
+        .playful-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 3px solid #ffffff;
+            border-radius: 28px;
+            padding: 30px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 18px 35px rgba(59, 130, 246, 0.18), 0 6px 0 #cbd5e1;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #f97316, #ec4899, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        /* Pemilih Level */
+        .level-form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .btn-level {
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: 2px solid #e2e8f0;
+            background: #f8fafc;
+            color: #475569;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-level:hover {
+            transform: translateY(-2px);
+            border-color: #fbbf24;
+        }
+
+        .btn-level.active {
+            background: linear-gradient(135deg, #fbbf24, #f97316);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+        }
+
+        /* Panel Skor */
+        .scoreboard {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 10px;
-            margin: 16px 0;
+            margin-bottom: 18px;
         }
+
+        .score-box {
+            border-radius: 18px;
+            padding: 10px 6px;
+            border: 2px solid transparent;
+        }
+
+        .box-x { background: #e0f2fe; border-color: #bae6fd; }
+        .box-seri { background: #fef3c7; border-color: #fde68a; }
+        .box-o { background: #fce7f3; border-color: #fbcfe8; }
+
+        .score-label {
+            font-size: 0.75rem;
+            color: #475569;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .score-val {
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+
+        .score-x { color: #0284c7; }
+        .score-seri { color: #d97706; }
+        .score-o { color: #db2777; }
+
+        /* Status Giliran */
+        .status-banner {
+            background: #ecfeff;
+            border: 2px dashed #22d3ee;
+            color: #0e7490;
+            padding: 10px;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        /* Papan 3x3 */
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
         .cell {
             aspect-ratio: 1 / 1;
-            font-size: 2rem;
-            font-weight: bold;
+            background: #f1f5f9;
+            border: 2px solid #e2e8f0;
+            border-bottom: 5px solid #cbd5e1;
+            border-radius: 20px;
+            font-size: 2.6rem;
+            font-weight: 900;
             cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.15s ease;
         }
+
+        .cell:hover:not(:disabled) {
+            background: #ffffff;
+            transform: translateY(-3px);
+            border-color: #38bdf8;
+            border-bottom-color: #0284c7;
+        }
+
+        .cell:active:not(:disabled) {
+            transform: translateY(1px);
+            border-bottom-width: 2px;
+        }
+
+        .cell:disabled {
+            cursor: default;
+        }
+
+        .cell.x {
+            color: #0284c7;
+            background: #f0f9ff;
+            border-color: #7dd3fc;
+            border-bottom-color: #38bdf8;
+        }
+
+        .cell.o {
+            color: #ec4899;
+            background: #fdf2f8;
+            border-color: #f9a8d4;
+            border-bottom-color: #f472b6;
+        }
+
         .cell.win {
-            background-color: #10b981;
-            color: #ffffff;
+            background: #dcfce7;
+            border-color: #4ade80;
+            border-bottom-color: #22c55e;
+            color: #15803d;
+            transform: scale(1.03);
         }
+
+        /* Tombol Aksi Bawah */
         .actions {
             display: flex;
             justify-content: center;
             gap: 12px;
-            margin-top: 16px;
         }
-        .actions a {
-            color: #38bdf8;
+
+        .btn-action {
+            flex: 1;
+            padding: 12px 14px;
+            border-radius: 16px;
             text-decoration: none;
-            font-weight: 600;
+            font-size: 0.92rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #38bdf8, #3b82f6);
+            color: #ffffff;
+            box-shadow: 0 4px 0 #1d4ed8;
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #fb7185, #f43f5e);
+            color: #ffffff;
+            box-shadow: 0 4px 0 #be123c;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
         }
     </style>
 </head>
 <body>
-    <div class="container">
+    <div class="playful-card">
         <h1>Tic-Tac-Toe AI</h1>
+        <p class="subtitle">Kamu (X) vs CPU (O)</p>
 
-        <!-- Pemilih Level -->
-        <form method="POST">
+        <!-- Pilihan Level -->
+        <form method="POST" class="level-form">
             {% csrf_token %}
-            <button type="submit" name="level" value="Mudah" {% if level == 'Mudah' %}disabled{% endif %}>Mudah</button>
-            <button type="submit" name="level" value="Susah" {% if level == 'Susah' %}disabled{% endif %}>Susah</button>
+            <button type="submit" name="level" value="Mudah" class="btn-level {% if level == 'Mudah' %}active{% endif %}">
+                Level Mudah
+            </button>
+            <button type="submit" name="level" value="Susah" class="btn-level {% if level == 'Susah' %}active{% endif %}">
+                Level Susah
+            </button>
         </form>
 
         <!-- Panel Skor -->
         <div class="scoreboard">
-            <div>Kamu (X): <strong>{{ skor.X }}</strong></div>
-            <div>Seri: <strong>{{ skor.Seri }}</strong></div>
-            <div>CPU (O): <strong>{{ skor.O }}</strong></div>
+            <div class="score-box box-x">
+                <div class="score-label">Kamu (X)</div>
+                <div class="score-val score-x">{{ skor.X }}</div>
+            </div>
+            <div class="score-box box-seri">
+                <div class="score-label">Seri</div>
+                <div class="score-val score-seri">{{ skor.Seri }}</div>
+            </div>
+            <div class="score-box box-o">
+                <div class="score-label">CPU (O)</div>
+                <div class="score-val score-o">{{ skor.O }}</div>
+            </div>
         </div>
 
         <!-- Status Permainan -->
-        <p><strong>{{ status }}</strong></p>
+        <div class="status-banner">{{ status }}</div>
 
         <!-- Papan 3x3 -->
         <form method="POST" class="board">
@@ -79,17 +270,17 @@
                     type="submit"
                     name="kotak"
                     value="{{ forloop.counter0 }}"
-                    class="cell {% if forloop.counter0 in garis_menang %}win{% endif %}"
+                    class="cell {% if isi == 'X' %}x{% elif isi == 'O' %}o{% endif %} {% if forloop.counter0 in garis_menang %}win{% endif %}"
                     {% if isi != '' or selesai %}disabled{% endif %}>
                     {{ isi }}
                 </button>
             {% endfor %}
         </form>
 
-        <!-- Navigasi Ronde & Reset -->
+        <!-- Tombol Lanjut & Reset -->
         <div class="actions">
-            <a href="{% url 'lanjut' %}">Ronde Baru</a>
-            <a href="{% url 'reset_skor' %}">Reset Skor</a>
+            <a href="{% url 'lanjut' %}" class="btn-action btn-next">Ronde Baru</a>
+            <a href="{% url 'reset_skor' %}" class="btn-action btn-reset">Reset Skor</a>
         </div>
     </div>
 </body>
