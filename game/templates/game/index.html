@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe AI</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            padding: 20px;
+        }
+        .scoreboard, .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 16px 0;
+        }
+        .cell {
+            aspect-ratio: 1 / 1;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .cell.win {
+            background-color: #10b981;
+            color: #ffffff;
+        }
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .actions a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tic-Tac-Toe AI</h1>
+
+        <!-- Pemilih Level -->
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" name="level" value="Mudah" {% if level == 'Mudah' %}disabled{% endif %}>Mudah</button>
+            <button type="submit" name="level" value="Susah" {% if level == 'Susah' %}disabled{% endif %}>Susah</button>
+        </form>
+
+        <!-- Panel Skor -->
+        <div class="scoreboard">
+            <div>Kamu (X): <strong>{{ skor.X }}</strong></div>
+            <div>Seri: <strong>{{ skor.Seri }}</strong></div>
+            <div>CPU (O): <strong>{{ skor.O }}</strong></div>
+        </div>
+
+        <!-- Status Permainan -->
+        <p><strong>{{ status }}</strong></p>
+
+        <!-- Papan 3x3 -->
+        <form method="POST" class="board">
+            {% csrf_token %}
+            {% for isi in papan %}
+                <button
+                    type="submit"
+                    name="kotak"
+                    value="{{ forloop.counter0 }}"
+                    class="cell {% if forloop.counter0 in garis_menang %}win{% endif %}"
+                    {% if isi != '' or selesai %}disabled{% endif %}>
+                    {{ isi }}
+                </button>
+            {% endfor %}
+        </form>
+
+        <!-- Navigasi Ronde & Reset -->
+        <div class="actions">
+            <a href="{% url 'lanjut' %}">Ronde Baru</a>
+            <a href="{% url 'reset_skor' %}">Reset Skor</a>
+        </div>
+    </div>
+</body>
+</html>
