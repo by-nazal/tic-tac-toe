@@ -42,10 +42,45 @@ def kotak_kosong(papan):
 def langkah_mudah(papan):
     return random.choice(kotak_kosong(papan))
 
+def cari_langkah_menang(papan, simbol):
+    """Cari kotak yang kalau diisi `simbol` langsung membuat menang."""
+    for i in kotak_kosong(papan):
+        papan[i] = simbol            # coba isi
+        pemenang, _ = cek_pemenang(papan)
+        papan[i] = ""                # kembalikan
+        if pemenang == simbol:
+            return i
+    return None
+
+
+def langkah_susah(papan):
+    # 1. Kalau CPU bisa menang sekarang, ambil
+    langkah = cari_langkah_menang(papan, CPU)
+    if langkah is not None:
+        return langkah
+
+    # 2. Kalau pemain hampir menang, blokir
+    langkah = cari_langkah_menang(papan, PEMAIN)
+    if langkah is not None:
+        return langkah
+
+    # 3. Ambil tengah kalau kosong
+    if papan[4] == "":
+        return 4
+
+    # 4. Ambil sudut, lalu sisi
+    for i in [0, 2, 6, 8]:
+        if papan[i] == "":
+            return i
+    for i in [1, 3, 5, 7]:
+        if papan[i] == "":
+            return i
 
 def langkah_cpu(papan, level):
     """Dipanggil dari views.py. level: 'mudah' atau 'susah'.
     Return indeks kotak (0-8), atau None kalau papan penuh."""
     if papan_penuh(papan):
         return None
+    if level == "susah":
+        return langkah_susah(papan)
     return langkah_mudah(papan)
