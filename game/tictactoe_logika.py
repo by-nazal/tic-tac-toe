@@ -1,3 +1,5 @@
+import random
+
 # Papan = list 9 isi, indeks 0-8:
 #  0 | 1 | 2
 #  3 | 4 | 5
@@ -35,3 +37,15 @@ def papan_penuh(papan):
 
 def kotak_kosong(papan):
     return [i for i in range(9) if papan[i] == ""]
+
+
+def langkah_mudah(papan):
+    return random.choice(kotak_kosong(papan))
+
+
+def langkah_cpu(papan, level):
+    """Dipanggil dari views.py. level: 'mudah' atau 'susah'.
+    Return indeks kotak (0-8), atau None kalau papan penuh."""
+    if papan_penuh(papan):
+        return None
+    return langkah_mudah(papan)
