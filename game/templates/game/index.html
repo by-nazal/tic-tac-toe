@@ -225,6 +225,65 @@
             transform: translateY(-2px);
             filter: brightness(1.05);
         }
+
+        /* Pop-up Modal Hasil Ronde */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 50;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border: 4px solid #fde047;
+            border-radius: 28px;
+            padding: 28px 24px;
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 6px 0 #eab308;
+            animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            margin-bottom: 8px;
+        }
+
+        .modal-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+
+        .modal-desc {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
     </style>
 </head>
 <body>
@@ -283,5 +342,22 @@
             <a href="{% url 'reset_skor' %}" class="btn-action btn-reset">Reset Skor</a>
         </div>
     </div>
+
+    <!-- Pop-up Modal Hasil Ronde -->
+    {% if selesai %}
+    <div class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-icon">
+                {% if 'Selamat' in status %}🏆{% elif 'CPU' in status %}🤖{% else %}🤝{% endif %}
+            </div>
+            <div class="modal-title">{{ status }}</div>
+            <p class="modal-desc">Skor Saat Ini — Kamu: {{ skor.X }} | Seri: {{ skor.Seri }} | CPU: {{ skor.O }}</p>
+            <div class="modal-actions">
+                <a href="{% url 'lanjut' %}" class="btn-action btn-next">Main Lagi</a>
+                <a href="{% url 'reset_skor' %}" class="btn-action btn-reset">Reset Skor</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
 </body>
 </html>
