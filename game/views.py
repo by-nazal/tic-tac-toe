@@ -8,8 +8,16 @@ def index(request):
     # Inisialisasi state awal di session
     if 'papan' not in request.session:
         request.session['papan'] = [''] * 9
-    if 'skor' not in request.session:
-        request.session['skor'] = {'X': 0, 'O': 0, 'Seri': 0}
+
+    # Pastikan dictionary skor ada dan memiliki key lengkap ('X', 'O', 'Seri')
+    skor = request.session.get('skor')
+    if not isinstance(skor, dict):
+        skor = {}
+    skor.setdefault('X', 0)
+    skor.setdefault('O', 0)
+    skor.setdefault('Seri', 0)
+    request.session['skor'] = skor
+
     if 'level' not in request.session:
         request.session['level'] = 'Susah'
     if 'status' not in request.session:
@@ -20,7 +28,6 @@ def index(request):
         request.session['garis_menang'] = []
 
     papan = request.session['papan']
-    skor = request.session['skor']
     level = request.session['level']
     status = request.session['status']
     selesai = request.session['selesai']
