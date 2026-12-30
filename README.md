@@ -34,3 +34,14 @@ Aplikasi permainan Tic-Tac-Toe berbasis web dengan antarmuka ceria (*Sunny Playf
 - **Gadis (#3):** Logika `views.py`, sesi skor, dan giliran pemain/CPU.
 - **Nanda (#4):** Desain papan 3x3 bertema *Sunny Playful* (`index.html`).
 - **Latifa Naila (#5):** Pop-up modal pemenang (scroll layar kecil & efek blur Safari) dan finalisasi `README.md`.
+
+# Hak Cipta
+© 2026 Kelompok 3 (tidak terdaftar HaKI)
+    Latifa Naila (C050425008)
+    Nanda Novianty Fitria (C050425016)
+    Nazalah Fitri (C050425043)
+    Nazwa Sifana Gadis Karo Sinulingga (C050425048)
+    Shofaa Nurghinaa (C050425033)
+
+# Penggunaan AI
+Pengerjaan proyek ini dibantu AI: Claude (Anthropic).
